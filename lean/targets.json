@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20270101-111616-6A12-TripodOrdinaryAllPositive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "9e41adff8bd1451afdaa6bf4f790601c177bca489d8d5b5206e133a8141b997c",
+      "source": {
+        "revision": "cefb95a166dab32933d07db5190f778c9af04939",
+        "path": "README.md",
+        "sha256": "c9ae5264c06b64b07648a3996aeec14ed8697344670a193e252d182c4228661b",
+        "authors": [
+          "George E. Andrews",
+          "Mohamed El Bachraoui"
+        ],
+        "locator": "Section 3, page 8, Theorem 3.1, all-positive specialization before equations (3.2)–(3.4).",
+        "prior_credit": "George E. Andrews and Mohamed El Bachraoui define and identify the unsigned counting series in the cited edition."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every natural number $N$, the coefficient of $q^N$ in $F_{1,1,1}(q)$ is the number of ordinary tripods of weight $N$. This is $F_{1,1,1}(q)=T(q)$.",
+          "title": "Ordinary tripod counts from the signed series with positive signs",
+          "value": "Identify every coefficient of the all-positive signed ordinary family with the count of independently defined ordinary tripods."
+        },
+        "zh": {
+          "statement": "对每个自然数 $N$，$F_{1,1,1}(q)$ 的 $q^N$ 系数等于重量为 $N$ 的普通三叉分拆数，即 $F_{1,1,1}(q)=T(q)$。",
+          "title": "全正号带符号级数给出的普通三叉分拆计数",
+          "value": "核验普通全正号级数的逐次系数与独立定义的普通三叉分拆计数相等。"
+        }
+      }
+    }
+  }
 }
