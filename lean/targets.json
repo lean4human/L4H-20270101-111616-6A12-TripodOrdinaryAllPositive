@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "9e41adff8bd1451afdaa6bf4f790601c177bca489d8d5b5206e133a8141b997c",
-      "source": {
-        "revision": "cefb95a166dab32933d07db5190f778c9af04939",
-        "path": "README.md",
-        "sha256": "c9ae5264c06b64b07648a3996aeec14ed8697344670a193e252d182c4228661b",
-        "authors": [
-          "George E. Andrews",
-          "Mohamed El Bachraoui"
-        ],
-        "locator": "Section 3, page 8, Theorem 3.1, all-positive specialization before equations (3.2)–(3.4).",
-        "prior_credit": "George E. Andrews and Mohamed El Bachraoui define and identify the unsigned counting series in the cited edition."
-      },
       "reading": {
         "en": {
           "statement": "For every natural number $N$, the coefficient of $q^N$ in $F_{1,1,1}(q)$ is the number of ordinary tripods of weight $N$. This is $F_{1,1,1}(q)=T(q)$.",
@@ -36,7 +23,44 @@
           "title": "全正号带符号级数给出的普通三叉分拆计数",
           "value": "核验普通全正号级数的逐次系数与独立定义的普通三叉分拆计数相等。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty triple is the unique object of weight zero. At weight three, the count splits into ten with empty tower and five with nonempty tower, yielding fifteen.",
+        "correspondence": {
+          "conclusion": "For every natural number $N$, the coefficient of $q^N$ in $F_{1,1,1}(q)$ is the number of ordinary tripods of weight $N$. This is $F_{1,1,1}(q)=T(q)$.",
+          "correspondence": "The target counts triples of partitions independently of the signed expression. A side maximum is zero for an empty side and is determined by the actual parts otherwise. The nonnegativity theorem alone does not identify these counts.",
+          "definitions": "Use the integer formal power series specified in equation (3.1). In an ordinary tripod, the two ordered side partitions have largest parts $m$ and $n$, with maximum zero for an empty partition. Every tower part is strictly greater than $m+n$. The weight is the sum of all parts in the three partitions.",
+          "hypotheses": "Every degree is a natural number. Zero sizes and empty partitions are allowed as specified.",
+          "reviewer": "site-review-05Ass5ud_cE73n-LzRd6S6Y3uxv-lE7Kd47s-j2Rkac",
+          "scope": "The source equality for the all-positive specialization is interpreted coefficient by coefficient over every natural degree.",
+          "source_statement": "For every natural number $N$, the coefficient of $q^N$ in $F_{1,1,1}(q)$ is the number of ordinary tripods of weight $N$. This is $F_{1,1,1}(q)=T(q)$."
+        },
+        "dependencies": "Mathlib supplies integer formal series, inverses with constant coefficient one, and finite enumeration of ordinary integer partitions. The two sides have separate definitions.",
+        "domains": "Natural sizes, finite integer partitions and formal power series with integer coefficients.",
+        "evidence": {
+          "audit_sha256": "bf7c521c6118412bc44dc5d5e767be63c1851c6f4d6a18bb3f9268df531a7712",
+          "owner_pull_request": 1,
+          "proposal_sha256": "315e4133f0d3be58884d7cb415975d395220409972a7e79aac8b5283216d2e23"
+        },
+        "nonvacuity": "In degree zero the empty object contributes one and both sides are defined.",
+        "preparer": "site-publication-cefb95a166dab32933d07db5190f778c9af04939",
+        "reviewer": "site-review-05Ass5ud_cE73n-LzRd6S6Y3uxv-lE7Kd47s-j2Rkac",
+        "source_sha256": "c9ae5264c06b64b07648a3996aeec14ed8697344670a193e252d182c4228661b",
+        "target_digest": "9e41adff8bd1451afdaa6bf4f790601c177bca489d8d5b5206e133a8141b997c"
+      },
+      "source": {
+        "authors": [
+          "George E. Andrews",
+          "Mohamed El Bachraoui"
+        ],
+        "locator": "Section 3, page 8, Theorem 3.1, all-positive specialization before equations (3.2)–(3.4).",
+        "path": "README.md",
+        "prior_credit": "George E. Andrews and Mohamed El Bachraoui define and identify the unsigned counting series in the cited edition.",
+        "revision": "cefb95a166dab32933d07db5190f778c9af04939",
+        "sha256": "c9ae5264c06b64b07648a3996aeec14ed8697344670a193e252d182c4228661b"
+      },
+      "state": "ready",
+      "target_digest": "9e41adff8bd1451afdaa6bf4f790601c177bca489d8d5b5206e133a8141b997c"
     }
   }
 }
