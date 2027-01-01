@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$F_{1,1,1}(q)=T(q)$",
+      "id": "ordinary-all-positive-count",
+      "lean_fragment": "def wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-cefb95a166dab32933d07db5190f778c9af04939",
+  "reading": {
+    "en": {
+      "contribution": "Identify every coefficient of the all-positive signed ordinary family with the count of independently defined ordinary tripods.",
+      "credit": "George E. Andrews and Mohamed El Bachraoui define and identify the unsigned counting series in the cited edition.",
+      "motivation": "The source identifies this specialization with its earlier unsigned counting model.",
+      "statement": "For every natural number $N$, the coefficient of $q^N$ in $F_{1,1,1}(q)$ is the number of ordinary tripods of weight $N$. This is $F_{1,1,1}(q)=T(q)$.",
+      "title": "Ordinary tripod counts from the signed series with positive signs"
+    },
+    "zh": {
+      "contribution": "核验普通全正号级数的逐次系数与独立定义的普通三叉分拆计数相等。",
+      "credit": "计数模型及全正号对应由 George E. Andrews 和 Mohamed El Bachraoui 给出。",
+      "motivation": "原文将这一特化与前文不带符号的计数模型对应。",
+      "statement": "对每个自然数 $N$，$F_{1,1,1}(q)$ 的 $q^N$ 系数等于重量为 $N$ 的普通三叉分拆数，即 $F_{1,1,1}(q)=T(q)$。",
+      "title": "全正号带符号级数给出的普通三叉分拆计数"
+    }
+  },
+  "repository": "lean4human/L4H-20270101-111616-6A12-TripodOrdinaryAllPositive",
+  "review_scope": {
+    "boundary_cases": "The empty triple is the unique object of weight zero. At weight three, the count splits into ten with empty tower and five with nonempty tower, yielding fifteen.",
+    "correspondence": {
+      "conclusion": "For every natural number $N$, the coefficient of $q^N$ in $F_{1,1,1}(q)$ is the number of ordinary tripods of weight $N$. This is $F_{1,1,1}(q)=T(q)$.",
+      "correspondence": "The target counts triples of partitions independently of the signed expression. A side maximum is zero for an empty side and is determined by the actual parts otherwise. The nonnegativity theorem alone does not identify these counts.",
+      "definitions": "Use the integer formal power series specified in equation (3.1). In an ordinary tripod, the two ordered side partitions have largest parts $m$ and $n$, with maximum zero for an empty partition. Every tower part is strictly greater than $m+n$. The weight is the sum of all parts in the three partitions.",
+      "hypotheses": "Every degree is a natural number. Zero sizes and empty partitions are allowed as specified.",
+      "reviewer": "site-review-05Ass5ud_cE73n-LzRd6S6Y3uxv-lE7Kd47s-j2Rkac",
+      "scope": "The source equality for the all-positive specialization is interpreted coefficient by coefficient over every natural degree.",
+      "source_statement": "For every natural number $N$, the coefficient of $q^N$ in $F_{1,1,1}(q)$ is the number of ordinary tripods of weight $N$. This is $F_{1,1,1}(q)=T(q)$."
+    },
+    "dependencies": "Mathlib supplies integer formal series, inverses with constant coefficient one, and finite enumeration of ordinary integer partitions. The two sides have separate definitions.",
+    "domains": "Natural sizes, finite integer partitions and formal power series with integer coefficients.",
+    "nonvacuity": "In degree zero the empty object contributes one and both sides are defined.",
+    "preparer": "site-publication-cefb95a166dab32933d07db5190f778c9af04939",
+    "reviewer": "site-review-05Ass5ud_cE73n-LzRd6S6Y3uxv-lE7Kd47s-j2Rkac",
+    "source_sha256": "c9ae5264c06b64b07648a3996aeec14ed8697344670a193e252d182c4228661b",
+    "target_digest": "9e41adff8bd1451afdaa6bf4f790601c177bca489d8d5b5206e133a8141b997c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George E. Andrews",
+      "Mohamed El Bachraoui"
+    ],
+    "locator": "Section 3, page 8, Theorem 3.1, all-positive specialization before equations (3.2)–(3.4).",
+    "path": "README.md",
+    "prior_credit": "George E. Andrews and Mohamed El Bachraoui define and identify the unsigned counting series in the cited edition.",
+    "revision": "cefb95a166dab32933d07db5190f778c9af04939",
+    "sha256": "c9ae5264c06b64b07648a3996aeec14ed8697344670a193e252d182c4228661b"
+  },
+  "source_digest": "c9ae5264c06b64b07648a3996aeec14ed8697344670a193e252d182c4228661b",
+  "sources": {
+    "README.md": {
+      "sha256": "c9ae5264c06b64b07648a3996aeec14ed8697344670a193e252d182c4228661b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators PowerSeries.WithPiTopology\n\nnoncomputable def tripodSourceInverse (sign : ℤ) (exponent : ℕ) : PowerSeries ℤ :=\n  PowerSeries.invOfUnit (1 - PowerSeries.C sign * PowerSeries.X ^ exponent) 1\n\nnoncomputable def tripodSourceSummand (base leftWeight rightWeight : ℕ) (a b c : ℤ)\n    (p : ℕ × ℕ) : PowerSeries ℤ :=\n  (PowerSeries.X : PowerSeries ℤ) ^ (leftWeight * p.1 + rightWeight * p.2) *\n    (∏ j ∈ Finset.range p.1, tripodSourceInverse a (base * (j + 1))) *\n    (∏ j ∈ Finset.range p.2, tripodSourceInverse b (base * (j + 1))) *\n    (∏' j : ℕ, tripodSourceInverse c (base * (p.1 + p.2 + j) + 1))\n\nnoncomputable def tripodSourceSeries (base leftWeight rightWeight : ℕ) (a b c : ℤ) :\n    PowerSeries ℤ :=\n  ∑' p : ℕ × ℕ, tripodSourceSummand base leftWeight rightWeight a b c p\n\nnoncomputable def tripodOrdinaryCount (degree : ℕ) : ℕ := by\n  classical\n  exact ∑ leftSize ∈ Finset.range (degree + 1), ∑ rightSize ∈ Finset.range (degree + 1),\n    if leftSize + rightSize ≤ degree then\n      ∑ left : Nat.Partition leftSize, ∑ right : Nat.Partition rightSize,\n        (Nat.Partition.restricted (degree - (leftSize + rightSize)) fun part =>\n          left.parts.toFinset.sup id + right.parts.toFinset.sup id < part).card\n    else 0\n\n\ndef wishpool_target_prop : Prop :=\n  ∀ degree : ℕ,\n    (tripodSourceSeries 1 1 1 1 1 1).coeff degree = (tripodOrdinaryCount degree : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "9e41adff8bd1451afdaa6bf4f790601c177bca489d8d5b5206e133a8141b997c"
+  },
+  "target_id": "proposition"
+}

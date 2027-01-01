@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero all three partitions are empty. At weight one the single part may be in either branch or in the tower, giving three.",
+      "clause": "ordinary-all-positive-count",
+      "conclusion": "The coefficient equals the number of ordered branch pairs and their compatible towers at that weight.",
+      "definitions": "The finite coefficient extractor uses the corresponding side spacing, leading monomial weights and tower factors from the pinned displayed definition.",
+      "dependencies": "Geometric inverse factors track part multiplicities, and the finite partition enumeration uses the same size and cutoff.",
+      "hypotheses": "All three factors have positive signs and only side partitions and towers satisfying their assigned cutoff are counted.",
+      "nonvacuity": "The stated sign choices can all be substituted in the integer series. The explicitly checked low-degree values give an instance of the intended domain.",
+      "quantifiers": "Every natural weight, including zero, for ordinary tripods with all signs positive.",
+      "scope_and_credit": "Andrews and El Bachraoui give this exact assertion in the frozen source. The stated coefficient comparison keeps the source's full degree range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "315e4133f0d3be58884d7cb415975d395220409972a7e79aac8b5283216d2e23",
+  "repository": "lean4human/L4H-20270101-111616-6A12-TripodOrdinaryAllPositive",
+  "reviewer_operation": "site-review-05Ass5ud_cE73n-LzRd6S6Y3uxv-lE7Kd47s-j2Rkac",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The assigned source proposition concerns every natural weight, including zero, for ordinary tripods with all signs positive. The coefficient equals the number of ordered branch pairs and their compatible towers at that weight. At zero all three partitions are empty. At weight one the single part may be in either branch or in the tower, giving three. The Lean clause preserves those restrictions and makes the corresponding assertion on integer coefficients.",
+  "source_digest": "c9ae5264c06b64b07648a3996aeec14ed8697344670a193e252d182c4228661b",
+  "target_id": "proposition"
+}
